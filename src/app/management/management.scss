@@ -1,0 +1,99 @@
+.simapleDiv {
+    padding: 32px;
+    width: 70%;
+    margin-left: 10%;
+}
+
+.sampleDiv div {
+    margin-top: 16px;
+}
+
+.searchName {
+    min-width: 80px;
+    display: inline-block;
+    white-space: normal;
+    text-overflow: ellipsis;
+    font-weight: normal;
+    margin-bottom: 8px;
+    cursor: default;
+    color: #202020;
+    font-size: 16px;
+    line-height: 1.25;
+    font-family: "Roboto Condensed", sans-serif;
+    box-sizing: border-box;
+
+}
+
+.inputName {
+    height: 32px;
+    font-size: 16px;
+    padding: 0 6px;
+    color: #0a0a0a;
+    font-family: "Yu Gothic UI", "Arial", sans-serif;
+    margin: 0;
+    border: 1px solid #8c8c8c;
+    box-sizing: border-box;
+    position: relative;
+    -webkit-appearance: none;
+    transition: opacity .15s ease, border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+
+}
+
+.protoButton {
+    font-family: "Roboto Condensed", sans-serif;
+    height: 30px;
+    font-size: 16px;
+    margin: 6px;
+    float: right;
+}
+
+.borderDiv {
+    border: 1px solid #aad;
+    border-radius: 7px;
+    padding: 32px;
+}
+
+.userTable {
+    width: 100%;
+    border: solid #333;
+    border-width: 1px 0px 0px 1px;
+    border-collapse: collapse;
+    border-spacing: 0;
+    margin-top: 8px;
+}
+
+.userTable tbody tr {
+    height: 20px;
+    line-height: 20px;
+}
+
+.userTable tbody tr:hover {
+    background-color: #eee;
+}
+
+.userTable tbody tr td {
+    padding: 3px 5px;
+    text-align: left;
+    border: 1px solid #333;
+}
+
+.userTable tbody tr td.center {
+    text-align: center;
+}
+
+.userTable thead tr th {
+    font-weight: bold;
+    text-align: center;
+    border: 1px solid #333;
+    background-color: aquamarine;
+}
+
+.userTable tbody tr td a:hover {
+    color: #0080c0;
+}
+
+.userTable button {    
+    height: 25px;
+    width: 60px;
+    font-family: "Roboto Condensed", sans-serif;
+}

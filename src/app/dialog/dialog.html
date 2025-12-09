@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+
+<body>
+    <div style="height: 100%;position: absolute; width: 100%;top: 0;left: 0;">
+        <div style="opacity:1;background:rgba(10,10,10,.35) none;width: 100%;height: 100%;position: absolute;"></div>
+        <div
+            style="width: 500px;margin: 30px auto;left: calc(100vh - 250px);z-index: 100;position: absolute;height: calc(100vh - 200px);border-radius: 10px;background-color: #f5f5f5">
+            <div
+                style="font-size: 18px;padding: 11px 16px 11px 16px;margin: 0;background-color: #eaeaea;border-top-left-radius: 10px;border-top-right-radius: 10px;height: 30px">
+                追加</div>
+            <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+                <div style="height: calc(100vh - 304px);padding: 10px" class="sampleDailogDiv">
+                    <div>
+                        <label class="protoLabel">姓名:</label>
+                        <input class="protoInput" formControlName="name" value="{{showDialogEdit().user.name}}" />
+                        @if(name?.touched&&name?.errors&&name?.invalid){
+                        @if(name?.errors?.["required"]){
+                        <div>请输入姓名</div>
+                        }
+                        }
+                    </div>
+                    <div>
+                        <label class="protoLabel">性别:</label>
+                        <input type="radio" id="sex1" name="sex" class="protoRadio" formControlName="sex" value="男" />
+                        <label for="sex1" class="protoRadioLabel">男</label>
+                        <input type="radio" id="sex2" name="sex" class="protoRadio" formControlName="sex" value="女" />
+                        <label for="sex2" class="protoRadioLabel">女</label>
+                        @if(sex?.touched&&sex?.errors&&sex?.invalid){
+                        @if(sex?.errors?.["required"]){
+                        <div>请选择性别</div>
+                        }
+                        }
+                    </div>
+                    <div>
+                        <label class="protoLabel">居住城市:</label>
+                        <select class="protoSelect" formControlName="city">
+                            <option>合肥</option>
+                            <option>北京</option>
+                            <option>上海</option>
+                            <option>南京</option>
+                            <option>其他</option>
+                        </select>
+                        @if(city?.touched&&city?.errors&&city?.invalid){
+                        @if(city?.errors?.["required"]){
+                        <div>请选择性别</div>
+                        }
+                        }
+                    </div>
+                    <div formGroupName="hobby">
+                        <label class="protoLabel"><span class="protoCheckboxLabel">爱好:</span></label>
+                        <input type="checkbox" id="checkBox1" class="protoCheckbox" formControlName="eating" />
+                        <label for="checkBox1"><span class="protoCheckboxLabel">吃饭</span></label>
+                        <input type="checkbox" id="checkBox2" class="protoCheckbox" formControlName="sleeping" />
+                        <label for="checkBox2"><span class="protoCheckboxLabel">睡觉</span></label>
+                        <input type="checkbox" id="checkBox3" class="protoCheckbox" formControlName="gaming" />
+                        <label for="checkBox3"><span class="protoCheckboxLabel">打游戏</span></label>
+                    </div>
+                </div>
+                <div
+                    style="background-color: #eaeaea;width:100%;height:54px;border-bottom-right-radius: 10px;border-bottom-left-radius: 10px;">
+                    <div style="float:right;margin-top:10px">
+                        <button
+                            style="font-size: 16px;height: 32px;line-height: 30px;min-width: 65px;padding: 0 6px;float:right;margin-left:6px;margin-right:12px"
+                            type="button" (click)="onClose()">Close</button>
+                        <button
+                            style="font-size: 16px;height: 32px;line-height: 30px;min-width: 65px;padding: 0 6px;float:right;margin-right:6px"
+                            type="submit" [disabled]="contactForm.invalid">OK</button>
+                    </div>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</body>
+<style>
+    .sampleDailogDiv div {
+        margin-top: 16px;
+        margin-left: 16px;
+    }
+
+    /* Label样式 */
+    .protoLabel {
+        min-width: 120px;
+        display: inline-block;
+        white-space: normal;
+        text-overflow: ellipsis;
+        font-weight: normal;
+        margin-bottom: 8px;
+        cursor: default;
+        color: #202020;
+        font-size: 16px;
+        line-height: 1.25;
+        font-family: "Roboto Condensed", sans-serif;
+        box-sizing: border-box;
+    }
+
+    /* Input样式 */
+    .protoInput {
+        height: 32px;
+        font-size: 16px;
+        padding: 0 6px;
+        color: #0a0a0a;
+        font-family: "Yu Gothic UI", "Arial", sans-serif;
+        margin: 0;
+        border: 1px solid #8c8c8c;
+        box-sizing: border-box;
+        position: relative;
+        -webkit-appearance: none;
+        transition: opacity .15s ease, border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+    }
+
+    /* Radio样式 */
+    .protoRadioLabel {
+        line-height: 20px;
+        display: inline-block;
+        margin-left: 5px;
+        margin-right: 15px;
+        color: #6b6d6f;
+    }
+
+    .protoRadio {
+        width: 20px;
+        height: 20px;
+        appearance: none;
+        position: relative;
+    }
+
+    .protoRadio:before {
+        content: '';
+        width: 18px;
+        height: 18px;
+        border: 2px solid #6b6d6f;
+        display: inline-block;
+        border-radius: 50%;
+        vertical-align: middle;
+    }
+
+    .protoRadio:checked:before {
+        content: '';
+        width: 20px;
+        height: 20px;
+        border: 1px solid #1a6fc5;
+        background: #1a6fc5;
+        display: inline-block;
+        border-radius: 50%;
+        vertical-align: middle;
+    }
+
+    .protoRadio:checked:after {
+        content: '';
+        width: 10px;
+        height: 5px;
+        border: 2px solid white;
+        border-top: transparent;
+        border-right: transparent;
+        text-align: center;
+        display: block;
+        position: absolute;
+        top: 6px;
+        left: 5px;
+        vertical-align: middle;
+        transform: rotate(-45deg);
+    }
+
+    .protoRadio:checked+label {
+        color: #1a6fc5;
+    }
+
+    /* Select样式 */
+    .protoSelect {
+        height: 32px;
+        font-size: 16px;
+        width: 200px;
+    }
+
+    /* Checkbox样式 */
+    .protoCheckbox {
+        height: 20px;
+        width: 20px;
+    }
+
+    .protoCheckboxLabel {
+        position: relative;
+        top: -5px;
+        margin-right: 16px;
+    }
+</style>
+
+</html>
