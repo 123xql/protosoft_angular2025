@@ -25,6 +25,10 @@ export class Management {
   // 已被选中的行的数据在userList中索引的集合
   selectedIndexes: number[] = [];
 
+  selectName: string = ""
+
+  isGetData = true
+
   // 创建表单
   contactForm: FormGroup = new FormGroup({
     name: new FormControl("",
@@ -44,34 +48,25 @@ export class Management {
   isSubmitted = false;
 
   /**
-   *  检索按钮实现监听，查询结果通过弹窗查看
+   *  检索按钮实现监听，筛选表格数据为查询对象
    */
   onSearch() {
-    let data = false;
-    let rearchUser: User[] = []
-
     // 标记为已提交
     this.isSubmitted = true;
 
-    for (let i = 0; i < this.userList.length; i++) {
-      if (this.userList[i].name === this.contactForm.value.name) {
-        console.log(this.userList[i])
-        data = true
-        rearchUser.push(this.userList[i])
-      }
-    }
-    if (data == false && this.contactForm.valid) {
-      alert("查无此人")
-      this.isSubmitted = false
-    } else {
-      if(data == true && this.contactForm.valid){
-        alert(JSON.stringify(rearchUser, null, 4));
-        this.isSubmitted = false
-      }     
-    }
+    this.selectName = this.contactForm.value.name
+  }
 
-   /*  // 查询结束，标记为未提交
-    this.isSubmitted = false */
+  /**
+   * 输入框内容改变事件监听，当输入空内容变为空时，更改检索标识，让表格数据变为全部数据的展示
+   * @param event 输入框内容改变事件对象
+   */
+  onInputChange(event:Event){
+    const input = event.target as HTMLInputElement
+    if(input.value===""){
+      this.selectName = ""
+    } 
+    this.isSubmitted = false;
   }
 
   /**

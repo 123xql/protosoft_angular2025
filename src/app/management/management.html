@@ -1,75 +1,76 @@
 <div class="simapleDiv">
     <div>
-        <h3 class="managementH1">用户的检索</h3>
+        <h3 class="managementH3">用户的检索</h3>
     </div>
     <form [formGroup]="contactForm" (submit)="onSearch()">
         <div>
             <label class="searchname">姓名:</label>
-            <input class="inputName" type="text" formControlName="name">
+            <input class="inputName" type="text" formControlName="name" (input)="onInputChange($event)">
         </div>
         <div style="height: 50px">
             <button class="protoButton">检索</button>
         </div>
 
-
         @if(isSubmitted&&name?.invalid&&name?.errors){
-            @if(name?.errors?.["required"]){
-                <div>
-                    <span>请填写名字</span>
-                </div>
-            }
+        @if(name?.errors?.["required"]){
+        <div>
+            <span>请填写名字</span>
+        </div>
+        }
         }
 
     </form>
     <div class="borderDiv">
-    <div>
-    <button class="protoButton" (click)="onDelAll()">全部删</button>
-    <button class="protoButton" (click)="onAdd()">追加</button>
-    <table class="userTable">
-        <thead>
-            <tr>
-                <th>
-                    <input type="checkbox" class="protoCheckbox" [checked]="isAllSelected()"
-                        [indeterminate]="isIndeterminate()" (change)="toggleSelectAll($event)">
-                </th>
-                <th>姓名</th>
-                <th>性别</th>
-                <th>居住城市</th>
-                <th>爱好</th>
-                <th>操作</th>
-            </tr>
-        </thead>
-        <tbody>
-            @for (item of userList; track $index; let i = $index) {
-            <tr>
-                <td class="center">
-                    <input type="checkbox" class="protoCheckbox" [checked]="selectedIndexes.includes(i)"
-                        (change)="onCheckboxChange(i, $event)">
-                </td>
-                <td>{{ item.name }}</td>
-                <td>{{ item.sex }}</td>
-                <td>{{ item.city }}</td>
-                <td>{{ item.hobby }}</td>
-                <td class="center">
-                    <button class="btn-edit" (click)="onEdit(i)">编辑</button>
-                    <button class="btn-delete" (click)="onDel(i)">删除</button>
-                </td>
-            </tr>
-            }
-            @if (userList.length === 0) {
-            <tr>
-                <td colspan="6" class="empty-message">
-                    暂无数据
-                </td>
-            </tr>
-            }
-        </tbody>
-    </table>
+        <div>
+            <button class="protoButton" (click)="onDelAll()">全部删</button>
+            <button class="protoButton" (click)="onAdd()">追加</button>
+            <table class="userTable">
+                <thead>
+                    <tr>
+                        <th>
+                            <input type="checkbox" class="protoCheckbox" [checked]="isAllSelected()"
+                                [indeterminate]="isIndeterminate()" (change)="toggleSelectAll($event)">
+                        </th>
+                        <th>姓名</th>
+                        <th>性别</th>
+                        <th>居住城市</th>
+                        <th>爱好</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (item of userList; track $index; let i = $index) {                 
+                    @if(selectName==""||item.name===selectName){
+                    <tr>
+                        <td class="center">
+                            <input type="checkbox" class="protoCheckbox" [checked]="selectedIndexes.includes(i)"
+                                (change)="onCheckboxChange(i, $event)">
+                        </td>
+                        <td>{{ item.name }}</td>
+                        <td>{{ item.sex }}</td>
+                        <td>{{ item.city }}</td>
+                        <td>{{ item.hobby }}</td>
+                        <td class="center">
+                            <button class="btn-edit" (click)="onEdit(i)">编辑</button>
+                            <button class="btn-delete" (click)="onDel(i)">删除</button>
+                        </td>
+                    </tr>
+                    }
+                    }
+                    @if (userList.length === 0 ||isGetData==false) {
+                    <tr>
+                        <td colspan="6" class="empty-message">
+                            暂无数据
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
 
-    @if(showDialog()) {
-    <app-dialog (close)="showDialog.set(false)" [showDialog]="showDialog" [userList]="userList"
-        [showDialogEdit]="showDialogEdit">
-    </app-dialog>
-    }
+            @if(showDialog()) {
+            <app-dialog (close)="showDialog.set(false)" [showDialog]="showDialog" [userList]="userList"
+                [showDialogEdit]="showDialogEdit">
+            </app-dialog>
+            }
+        </div>
     </div>
-</div>
