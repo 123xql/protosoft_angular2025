@@ -19,11 +19,6 @@
                     <div>
                         <label class="protoLabel">姓名:</label>
                         <input class="protoInput" formControlName="name" value="{{showDialogEdit().user.name}}" />
-                        @if(name?.touched&&name?.errors&&name?.invalid){
-                        @if(name?.errors?.["required"]){
-                        <div>请输入姓名</div>
-                        }
-                        }
                     </div>
                     <div>
                         <label class="protoLabel">性别:</label>
@@ -31,11 +26,6 @@
                         <label for="sex1" class="protoRadioLabel">男</label>
                         <input type="radio" id="sex2" name="sex" class="protoRadio" formControlName="sex" value="女" />
                         <label for="sex2" class="protoRadioLabel">女</label>
-                        @if(sex?.touched&&sex?.errors&&sex?.invalid){
-                        @if(sex?.errors?.["required"]){
-                        <div>请选择性别</div>
-                        }
-                        }
                     </div>
                     <div>
                         <label class="protoLabel">居住城市:</label>
@@ -46,11 +36,6 @@
                             <option>南京</option>
                             <option>其他</option>
                         </select>
-                        @if(city?.touched&&city?.errors&&city?.invalid){
-                        @if(city?.errors?.["required"]){
-                        <div>请选择性别</div>
-                        }
-                        }
                     </div>
                     <div formGroupName="hobby">
                         <label class="protoLabel"><span class="protoCheckboxLabel">爱好:</span></label>

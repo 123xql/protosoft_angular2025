@@ -17,7 +17,7 @@ export interface EditUser {
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, Management, Management],
+  imports: [Management, Management],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

@@ -14,7 +14,7 @@
         @if(isSubmitted&&name?.invalid&&name?.errors){
         @if(name?.errors?.["required"]){
         <div>
-            <span>请填写名字</span>
+            <span>需要检索时请填写名字</span>
         </div>
         }
         }
@@ -64,7 +64,7 @@
                         </td>
                     </tr>
                     }@else{
-                         @if(isGetData==false){
+                         @if(isUserNotExists){
                             <tr>
                                 <td colspan="6" class="empty-message">
                                 暂无查询数据

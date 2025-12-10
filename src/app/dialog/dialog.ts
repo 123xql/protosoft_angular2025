@@ -76,7 +76,7 @@ export class Dialog implements OnInit {
     if (this.showDialogEdit().index == -1) {
 
       this.userList.push({ name: transformedData.name, sex: transformedData.sex, city: transformedData.city, hobby: transformedData.hobbies })
-
+      
       console.log(this.userList)
     } else {
       const i = this.showDialogEdit().index

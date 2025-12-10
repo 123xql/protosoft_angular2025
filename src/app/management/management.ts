@@ -40,7 +40,7 @@ export class Management implements OnInit {
   })
 
   ngOnInit(): void {
-
+    
   }
 
   get name() {
@@ -58,17 +58,6 @@ export class Management implements OnInit {
 
   }
 
-  isExitedName(name: string) {
-    for (let item of this.userList) {
-      if (item.name === name) {
-        this.isGetData = true
-        return true
-      }
-    }
-
-    this.isGetData = false
-    return false
-  }
 
   /**
    * 输入框内容改变事件监听，当输入空内容变为空时，更改检索标识，让表格数据变为全部数据的展示
@@ -76,12 +65,12 @@ export class Management implements OnInit {
    */
   onInputChange(event: Event) {
     const input = event.target as HTMLInputElement
-    this.isGetData = true
     this.selectName = input.value
-    if (input.value != "") {
-      console.log("执行", input.value, this.selectName)
-      this.isExitedName(this.selectName)
-    }
+  }
+
+  get isUserNotExists(): boolean {
+    return this.selectName !== '' && 
+           !this.userList.some(item => item.name === this.selectName);
   }
 
   /**
@@ -118,7 +107,7 @@ export class Management implements OnInit {
     this.userList = this.userList.filter((_, index) =>
       !this.selectedIndexes.includes(index)
     );
-    this.isExitedName(this.selectName)
+   
     this.selectedIndexes = []; // 清空选中
   }
 
