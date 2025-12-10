@@ -48,7 +48,7 @@ export class App {
     {
       name: '李四',
       sex: "女",
-      city: '背景',
+      city: '北京',
       hobby: '打游戏'
     },
   ];

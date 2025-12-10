@@ -24,7 +24,7 @@
         <div>
             <button class="protoButton" (click)="onDelAll()">全部删</button>
             <button class="protoButton" (click)="onAdd()">追加</button>
-            <table class="userTable">
+            <table class="userTable" >
                 <thead>
                     <tr>
                         <th>
@@ -40,7 +40,7 @@
                 </thead>
                 <tbody>
                     @for (item of userList; track $index; let i = $index) {                 
-                    @if(selectName==""||item.name===selectName){
+                    @if(selectName==""||item.name===selectName){                        
                     <tr>
                         <td class="center">
                             <input type="checkbox" class="protoCheckbox" [checked]="selectedIndexes.includes(i)"
@@ -57,13 +57,21 @@
                     </tr>
                     }
                     }
-                    @if (userList.length === 0 ||isGetData==false) {
+                    @if (userList.length === 0) {
                     <tr>
                         <td colspan="6" class="empty-message">
                             暂无数据
                         </td>
                     </tr>
-                    }
+                    }@else{
+                         @if(isGetData==false){
+                            <tr>
+                                <td colspan="6" class="empty-message">
+                                暂无查询数据
+                                </td>
+                            </tr>
+                         }
+                    }                   
                 </tbody>
             </table>
 
@@ -74,3 +82,4 @@
             }
         </div>
     </div>
+</div>

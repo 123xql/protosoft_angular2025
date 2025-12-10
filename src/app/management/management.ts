@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, output, WritableSignal } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, output, SimpleChanges, WritableSignal } from '@angular/core';
 import { EditUser, User } from '../app';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -11,7 +11,7 @@ import { Dialog } from '../dialog/dialog';
   templateUrl: './management.html',
   styleUrl: './management.scss',
 })
-export class Management {
+export class Management implements OnInit {
 
   // 获取存储在app.ts中名为userList数组中的数据，存储在management.ts的userList中
   @Input("userList") userList: User[] = []
@@ -29,6 +29,9 @@ export class Management {
 
   isGetData = true
 
+  // 只有点击提交按钮后才为 true
+  isSubmitted = false;
+
   // 创建表单
   contactForm: FormGroup = new FormGroup({
     name: new FormControl("",
@@ -44,9 +47,6 @@ export class Management {
     return this.contactForm.get('name');
   }
 
-  // 只有点击提交按钮后才为 true
-  isSubmitted = false;
-
   /**
    *  检索按钮实现监听，筛选表格数据为查询对象
    */
@@ -55,18 +55,33 @@ export class Management {
     this.isSubmitted = true;
 
     this.selectName = this.contactForm.value.name
+
+  }
+
+  isExitedName(name: string) {
+    for (let item of this.userList) {
+      if (item.name === name) {
+        this.isGetData = true
+        return true
+      }
+    }
+
+    this.isGetData = false
+    return false
   }
 
   /**
    * 输入框内容改变事件监听，当输入空内容变为空时，更改检索标识，让表格数据变为全部数据的展示
    * @param event 输入框内容改变事件对象
    */
-  onInputChange(event:Event){
+  onInputChange(event: Event) {
     const input = event.target as HTMLInputElement
-    if(input.value===""){
-      this.selectName = ""
-    } 
-    this.isSubmitted = false;
+    this.isGetData = true
+    this.selectName = input.value
+    if (input.value != "") {
+      console.log("执行", input.value, this.selectName)
+      this.isExitedName(this.selectName)
+    }
   }
 
   /**
@@ -103,7 +118,7 @@ export class Management {
     this.userList = this.userList.filter((_, index) =>
       !this.selectedIndexes.includes(index)
     );
-
+    this.isExitedName(this.selectName)
     this.selectedIndexes = []; // 清空选中
   }
 
@@ -112,8 +127,14 @@ export class Management {
    * @returns 返回值为Boolean类型，true为全选，false为不是全选
    */
   isAllSelected(): boolean {
-    return this.userList.length > 0 &&
-      this.selectedIndexes.length === this.userList.length;
+    if(this.selectName!=""){
+       return this.userList.length > 0 &&
+      this.selectedIndexes.length === this.userList
+      .filter(item=>item.name==this.selectName).length;
+    }else{
+      return this.selectedIndexes.length === this.userList.length;
+    }
+   
   }
 
   /**
@@ -121,8 +142,15 @@ export class Management {
    * @returns 返回值为Boolean类型，true为部分选中，false不是部分选中
    */
   isIndeterminate(): boolean {
-    return this.selectedIndexes.length > 0 &&
+    if(this.selectName==""){
+      return this.selectedIndexes.length > 0 &&
       this.selectedIndexes.length < this.userList.length;
+    }else{
+      return this.selectedIndexes.length > 0 &&
+      this.selectedIndexes.length < this.userList
+      .filter(item=>item.name==this.selectName).length;
+    }
+    
   }
 
   /**
@@ -135,7 +163,14 @@ export class Management {
     if (checkbox.checked) {
 
       // 全选
-      this.selectedIndexes = this.userList.map((_, index) => index);
+      if (this.selectName == "") {
+        this.selectedIndexes = this.userList.map((_, index) => index);
+      } else {
+        this.selectedIndexes = this.userList
+          .map((_, index) => index)
+          .filter(index => this.userList[index].name == this.selectName);
+      }
+
     } else {
 
       // 取消全选
